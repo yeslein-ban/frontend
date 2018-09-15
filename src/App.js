@@ -11,9 +11,9 @@ import Stats from './pages/Stats';
 import './styles/cyberpunk.css';
 
 //Placeholder components para las otras paginas//
-const  Library = () => <div style={{ padding: '2rem', textAlign: 'center' }}> 🃏 Biblioteca - Próximamente</div>;
-const  Reviews = () => <div style={{ padding: '2rem', textAlign: 'center' }}> 🌟 Reseñas - Próximamente</div>;
-const  Stats = () => <div style={{ padding: '2rem', textAlign: 'center' }}> ♠️ Estadísticas - Próximamente</div>;
+//const  Library = () => <div style={{ padding: '2rem', textAlign: 'center' }}> 🃏 Biblioteca - Próximamente</div>;
+//const  Reviews = () => <div style={{ padding: '2rem', textAlign: 'center' }}> 🌟 Reseñas - Próximamente</div>;
+//const  Stats = () => <div style={{ padding: '2rem', textAlign: 'center' }}> ♠️ Estadísticas - Próximamente</div>;
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

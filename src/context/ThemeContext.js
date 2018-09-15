@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState } from 'react';
-import { themes } from 'styles/themes';
+import { themes } from '../styles/themes';
 
-const themeContext = createContext();
+const ThemeContext = createContext();
 
 export const useTheme = () => {
     const context = useContext(ThemeContext);

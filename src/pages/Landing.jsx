@@ -1,10 +1,22 @@
 import React from 'react';
 import { useTheme } from '../context/ThemeContext';
 
+import pjCyberpunk from '../assets/img/pj/pj-cbpk.png';
+import pjPinkGamer from '../assets/img/pj/pj-pinkg.png';
+import pjDarkRed from '../assets/img/pj/pj_bloody.png';
+
 //Página para no logueados//
 
 const Landing = () => {
     const { themeColors } = useTheme();
+
+    const getCharacterForTheme = () => {
+        switch(theme) {
+            case 'cyberpunk': return pjCyberpunk;
+            case 'pinkGamer': return pjPinkGamer;
+            case 'darkRed': return pjDarkRed;
+        }
+    };
 
     return (
         <div style={{
@@ -14,20 +26,29 @@ const Landing = () => {
         }}>
 
             {/*Hero Section*/}
-            <section style={{
+            <section className="hero-section" style={{
                 background: `linear-gradient(135deg, ${themeColors.primary}20, ${themeColors.background})`,
                 padding: '4rem 2rem',
-                textAlign: 'center',
-                borderBottom: `1px solid ${themeColors.primary}`
+                borderBottom: `1px solid ${themeColors.primary}`,
+                minHeight: '70vh',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '3rem'
             }}>
 
-                <h1 style={{
+                <div className="hero-text" style={{
+                    flex: 1,
+                    maxWidth: '600px'
+                }}>
+
+                    <h1 style={{
                     fontSize: '3.5rem',
                     marginBottom: '1rem',
                     background: `linear-gradient(45deg, ${themeColors.accent}, ${themeColors.neon})`,
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
-                    fontFamily: '"hybrid", "Zekton"'
+                    fontFamily: "hybrid"
                 }}>
                     Lleva tu experiencia Gaming al siguiente nivel
                 </h1>
@@ -36,26 +57,28 @@ const Landing = () => {
                     fontSize: '1.3rem',
                     marginBottom: '2rem',
                     color: themeColors.text,
-                    maxWidth: '0 auto 2rem'
+                    maxWidth: '0 auto 2rem',
+                    fontFamily: "Zekton",
+                    lineHeight: '1.6'
                 }}>
                     Tu biblioteca personal de videojuegos nunca habia sido tan épica.
                     Descubrirás junto con Staxx la magia que se encuentra tras los mejores mundos virtuales del futuro o del pasado. 
                     Revela todo tu potencial como gamer.
                 </p>
 
-                <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                     <button style={{
                         background: themeColors.primary,
-                    color: themeColors.text,
-                    border: `2px solid ${themeColors.secondary}`,
-                    padding: '12px 30px',
-                    borderRadius: '8px',
-                    fontSize: '1.1rem',
-                    fontWeight: 'bold',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease'
+                        color: themeColors.text,
+                        border: `2px solid ${themeColors.secondary}`,
+                        padding: '12px 30px',
+                        borderRadius: '8px',
+                        fontSize: '1.1rem',
+                        fontWeight: 'bold',
+                        cursor: 'pointer',
+                        transition: 'all 0.3s ease',
+                        fontFamily: "hybrid"
                     }}
-
                     onMouseEnter={(e) => {
                     e.target.style.background = themeColors.secondary;
                     e.target.style.transform = 'translateY(-2px)';
@@ -64,22 +87,55 @@ const Landing = () => {
                     e.target.style.background = themeColors.primary;
                     e.target.style.transform = 'translateY(0)';
                 }}>
-                    Crea tu cuenta ya
-                </button>
+                        Crea tu cuenta ya
+                    </button>
 
-                <button style={{
-                    background: 'transparent',
-                    color: themeColors.text,
-                    border: `2px solid ${themeColors.primary}`,
-                    padding: '12px 30px',
-                    borderRadius: '8px',
-                    fontSize: '1.1rem',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease'
+
+                    <button style={{
+                        background: 'transparent',
+                        color: themeColors.text,
+                        border: `2px solid ${themeColors.primary}`,
+                        padding: '12px 30px',
+                        borderRadius: '8px',
+                        fontSize: '1.1rem',
+                        cursor: 'pointer',
+                        transition: 'all 0.3s ease',
+                        fontFamily: "Zekton"
+                    }}
+                    onMouseEnter={(e) => {
+                    e.target.style.background = themeColors.primary;
+                    e.target.style.transform = 'translateY(-2px)';
+                }}
+                onMouseLeave={(e) => {
+                    e.target.style.background = 'transparent';
+                    e.target.style.transform = 'translateY(0)';
                 }}>
-                    Ver Demo
-                </button>
+                        Ver Demo
+                    </button>
                 </div>
+                </div>
+
+                <div className='hero-character' style={{
+                    flex: 1,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center'
+                }}>
+                    <img
+                    src={getCharacterForTheme()}
+                    alt="Personaje mago insignia de GameStaxx"
+                    style={{
+                        maxWidth: '400px',
+                        width: '100%',
+                        height: 'auto',
+                        filter: `drop-shadow(0 0 20px ${themeColors.neon}40)
+                        drop-shadow(0 0 40px ${themeColors.neon}20)`,
+                        transition: 'all 0.5s ease',
+                        animation: 'float 6s ease-in-out infinite'
+                    }}
+                    />
+                </div>
+
             </section>
 
 
@@ -240,8 +296,29 @@ const Landing = () => {
         Registrate Gratis
     </button>
 </section>
-</div>
 
+<style>
+    {`
+    @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+    }
+    
+    @media (max-width: 768px) {
+    .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+    }
+    .hero-character {
+    max-width: 250px !important;
+    margin-top: 2rem;
+    }
+    }
+    `}
+</style>
+</div>
 );
 };
 
