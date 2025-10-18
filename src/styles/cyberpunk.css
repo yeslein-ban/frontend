@@ -1,0 +1,48 @@
+
+
+:root {
+    --primary: '#2d1c7f';
+    --secondary: '#7546e8';
+    --accent: '#C8b3f6';
+    --background: '#0d0e20';
+    --text: '#ffffff';
+    --neon: '#b0a9e5';
+    --success:'#00ff88'
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tr2n', 'hybrid', 'zekton';
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/*Efectos de neón y brillos*/
+.glow {
+    box-shadow: 0 0 10px var(--neon), 0 0 20px var(--neon), 0 0 40px var(--neon);
+}
+
+.text-glow {
+    text-shadow: 0 0 10px var(--neon), 0 0 20px var(--neon);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+::-webkit-scroollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
+}

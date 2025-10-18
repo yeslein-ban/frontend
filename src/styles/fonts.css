@@ -1,0 +1,44 @@
+@font-face {
+    font-family: 'Tr2n';
+    src: url('../assets/fonts/Tr2n.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    /*Cyberpunk title*/
+}
+
+@font-face {
+    font-family: 'Cynatar';
+    src: url('../assets/fonts/Cynatar.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    /*Dark Red title*/
+}
+
+@font-face {
+    font-family: 'Night Machine';
+    src: url('../assets/fonts/Night\ Machine.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    /*Pink gamer title*/
+}
+
+@font-face {
+    font-family: 'hybrid';
+    src: url('../assets/fonts/hybrid_o.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    /*one for all subtitle*/
+}
+
+@font-face {
+    font-family: 'Zekton';
+    src: url('../assets/fonts/Zekton\ Rg.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    /*one for all text*/
+}
