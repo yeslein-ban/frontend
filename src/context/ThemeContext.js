@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
-import { themes } from '../styles/themes';
+import { themes } from 'styles/themes';
 
 const themeContext = createContext();
 

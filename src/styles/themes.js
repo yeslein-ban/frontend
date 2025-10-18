@@ -7,8 +7,8 @@ export const themes = {
             accent: '#C8b3f6',
             background: '#0d0e20',
             text: '#ffffff',
-            neon: '#b0a9e5',
-            success:'#00ff88'
+            neon: '#00ff88',
+            success: '#b0a9e5'
         }
     },
     pinkGamer: {
