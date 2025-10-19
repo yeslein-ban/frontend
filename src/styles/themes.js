@@ -6,33 +6,65 @@ export const themes = {
             secondary: '#7546e8',
             accent: '#C8b3f6',
             background: '#0d0e20',
+            surface: '#1a1c35',
             text: '#ffffff',
-            neon: '#00ff88',
-            success: '#b0a9e5'
+            neon: '#c8b3f6',
+            success: '#00ff88'
+            /*warning: '#ffa500'
+            error: '#ff4444'
+            info: '#2979ff'
+            border: '#2d1c7f'*/
+        },
+        typography: {
+            title: "Tr2n",
+            titleWeight: 'normal',
+            titlespacing: '2px'
         }
     },
+
     pinkGamer: {
         name: 'Pink Gamer',
         colors: {
-            primary: '#de5c8f',
-            secondary: '#edabbe',
-            accent: '#e9cfeb',
+            primary: '#e21c70',
+            secondary: '#f966ab',
+            accent: '#edabbe',
             background: '#f6cbb6',
+            surface: '#d38c9d',
             text: '#ffffff',
             neon: '#ae0849',
             success: '#ff6b9d'
+            /*warning: '#ffb347'
+            error: '#ff5252'
+            info: '#40c4ff'
+            border: '#d17484'*/ 
+        },
+        typography: {
+            title: "Night Machine",
+            titleWeight: 'bold',
+            titlespacing: '2px'
         }
     },
+
     darkRed: {
-        name: 'Black Red',
+        name: 'Cyber Blood',
         colors: {
             primary: '#8b0000',
             secondary: '#b22222',
-            accent: '#dc143c',
-            background: '#111111',
+            accent: '#ef5350',
+            background: '#000000',
+            surface: '#121212',
             text: '#f0f0f0',
             neon: '#ff3333',
-            success: '#df2531'
-        }
+            success: '#6e1313'
+            /*warning: '#ff9100'
+            error. '#220c12
+            info: '#021233'
+            border: '#8b0000'*/ 
+       },
+       typography: {
+        title: "Cynatar",
+        titleWeight: 'normal',
+        titlespacing: '2px',
+       }
     }
 };
