@@ -63,7 +63,7 @@ export const themes = {
        },
        typography: {
         title: "Cynatar",
-        titleWeight: 'normal',
+        titleWeight: '600',
         titlespacing: '2px',
        }
     }

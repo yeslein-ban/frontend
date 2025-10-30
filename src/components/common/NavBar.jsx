@@ -15,7 +15,7 @@ const NavBar = () => {
             case 'cyberpunk': return logoCyberpunk;
             case 'pinkGamer': return logoPinkGamer;
             case 'darkRed': return logoDarkRed;
-            default: return: logoCyberpunk;
+            default: return logoCyberpunk;
         }
     };
 
@@ -40,10 +40,11 @@ const NavBar = () => {
             <img clasName="logo" src="../../assets/img/logo.png" alt="Sombrero de mago con engranaje y cartas en la copa, con las letras M y S" style={{ color: themeColors.neon}}/>
             <h1 style={{
                 color: themeColors.secondary,
-                fontFamily: themetypography,
+                fontFamily: themes[theme].typography.title,
                 fontSize: '1.5rem',
                 margin: 0,
-                fontWeight: 'normal'
+                fontWeight: themes[theme].typography.titleWeight,
+                letterSpacing: themes[theme].typography.titleSpacing
                 }}><a href="/">MagicStaxx</a></h1>
             </div>
         
