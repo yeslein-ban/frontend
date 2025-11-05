@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import ThemeToggle from './ThemeToggle';
-import logoCyberpunk from '../../assets/img/logo_cbpk.png';
-import logoPinkGamer from '../../assets/img/logo_pinkg.png';
-import logoDarkRed from '../../assets/img/logo-bloody.png';
+import logoCyberpunk from '../../assets/img/logos/logo_cbpk.png';
+import logoPinkGamer from '../../assets/img/logos/logo_pinkg.png';
+import logoDarkRed from '../../assets/img/logos/logo-bloody.png';
 
 import './NavBar.css';
 
@@ -36,8 +36,31 @@ const NavBar = () => {
         }}
         >
 
-        <div className="nav-brand">
-            <img clasName="logo" src="../../assets/img/logo.png" alt="Sombrero de mago con engranaje y cartas en la copa, con las letras M y S" style={{ color: themeColors.neon}}/>
+        <div className="nav-brand" style={{display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
+            <img
+            className="logo"
+            src={getLogoForTheme()}
+            alt="Sombrero de mago con engranaje y cartas en la copa, con las letras M y S"
+            style={{
+                height: '40px',
+                width: 'auto',
+                filter: `drop-shadow(0 0 10px ${themeColors.neon})
+                drop-shadow(0 0 20px ${themeColors.neon})`,
+                transition: 'all 0.3s ease'
+                }}
+                onMouseEnter={(e) => {
+                    e.target.style.transform = 'scale(1.1)';
+                    e.target.style.filter = `drop-shadow(0 0 15px ${themeColors.neon})
+                    drop-shadow(0 0 30px ${themeColors.neon})`;
+                }}
+                onMouseLeave={(e) => {
+                    e.target.style.transform = 'scale(1)';
+                    e.target.style.filter = `drop-shadow(0 0 10px ${themeColors.neon})
+                    drop-shadow(0 0 20px ${themeColors.neon})`;
+                }}
+                />
+
+
             <h1 style={{
                 color: themeColors.secondary,
                 fontFamily: themes[theme].typography.title,
