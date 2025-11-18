@@ -13,32 +13,41 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [loading, setLoading] = useState(true);
+
+    React.useEffect(() => {
+        const savedUser = localStorage.getItem('user');
+        if (savedUser) {
+            try {
+                const userData = JSON.parse(savedUser);
+                setUser(userData);
+                setIsAuthenticated(true);
+            } catch (error) {
+                console.error('Error parsing saved user', error);
+                localStorage.removeItem('user');
+            }
+        }
+        setLoading(false);
+    }, []);
 
     const login = (userData) => {
         setUser(userData);
         setIsAuthenticated(true);
-        localStorage.setItem('magicStaxx-user', JSON.stringify(userData));
+        localStorage.setItem('user', JSON.stringify(userData));
     };
 
     const logout = () => {
         setUser(null);
         setIsAuthenticated(false);
-        localStorage.removeItem('magicStaxx-user');
+        localStorage.removeItem('user');
     };
-
-    React.useEffect(() => {
-        const savedUser = localStorage.getItem('magicStaxx-user');
-        if (savedUser) {
-            setUser(JSON.parse(savedUser));
-            setIsAuthenticated(true);
-        }
-    }, []);
 
     const value = {
         user,
         isAuthenticated,
         login,
-        logout
+        logout,
+        loading
     };
 
     return (

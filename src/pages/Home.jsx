@@ -1,7 +1,72 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 
 const Home = () => {
+    const { user } = useAuth();
+    const [games, setGames] = useState([]);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [loading, setLoadingt] = useState(true);
+    const [showAddForm, setShowAddForm] = useState(false);
+    const [newGame, setNewGame] = useState({
+        name: '',
+        genre: '',
+        platform: '',
+        developer: '',
+        releaseDate: ''
+    });
+    useEffect(() => {
+        loadGames();
+    }, []);
+
+    const loadGames = async () => {
+        try {
+            setError('');
+            const gamesData = await getGames();
+            setGames(gamesData);
+        } catch (error) {
+            setError('Error al cargar los juegos.' + error.message);
+            console.error('Error loading games:', error);
+        } finally {
+            setLoadingt(false);
+        }
+    };
+
+    const handleSearch = async () => {
+        try {
+            setError('');
+            await addToLibrary({ gameId, status: 'pendiente' });
+            alert('¡Juego agregado a tu biblioteca!');
+        } catch (error) {
+            setError('Error al agregar el juego: ' + error.message);
+            console.error('Error adding game to library:', error);
+        }
+    };
+
+    const handleAddGame = async (e) => {
+        e.preventDefault();
+        try {
+            setError('');
+            await addGame({
+                ...newGame,
+                addedBy: user._id
+            });
+
+            setShowAddForm(false);
+            setNewGame({
+                name: '',
+                genre: '',
+                platform: '',
+                developer: '',
+                releaseDate: ''
+            });
+            await loadGames(); //Recargar5 la lista
+            alert('¡Juego agregado exitosamente!');
+        } catch (error) {
+            setError('Error al agregar juego: ' + error.message);
+            console.error('Error adding game:', error);
+        }
+    };
+    
     const { themeColors } = useTheme();
 
     return (

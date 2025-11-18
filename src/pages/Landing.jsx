@@ -8,8 +8,66 @@ import pjDarkRed from '../assets/img/pj/pj_bloody.png';
 //Página para no logueados//
 
 const Landing = () => {
-    const { themeColors } = useTheme();
+    const { login } = useAuth();
+    const [showLogin, setShowLogin] = useState(false);
+    const [loginData, setLoginData] = useState({ email: '', password: '' });
+    const [registerData, setRegisterData] = useState({
+        username: '',
+        email: '',
+        password: ''
+    });
 
+    const handleLoginSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify(loginData)
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+                login(data.user); //Usamos la funcion login del contexto
+            } else {
+                alert(data.error || 'Error al iniciar sesión');
+            }
+        } catch (error) {
+            console.error('Login Error:', error);
+            alert('Error de Conexión');
+        }
+    };
+
+    const handleRegister = async (e) => {
+        e.preventDefault();
+        try {
+            const response = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(registerData)
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert('¡Cuenta creada! Ahora inicia sesión.');
+                setShowLogin(true);
+                setRegisterData({ username: '', email: '', password: '' });
+            } else {
+                alert(data.error || 'Error al crear la cuenta');
+            }
+        } catch (error) {
+            console.error('Register Error:', error);
+            alert('Error de Conexión');
+        }
+    };
+    
+    const { themeColors } = useTheme();
     const getCharacterForTheme = () => {
         switch(theme) {
             case 'cyberpunk': return pjCyberpunk;

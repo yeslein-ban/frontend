@@ -6,8 +6,10 @@ import logoPinkGamer from '../../assets/img/logos/logo_pinkg.png';
 import logoDarkRed from '../../assets/img/logos/logo-bloody.png';
 
 import './NavBar.css';
+import { useLocation } from 'react-router-dom';
 
 const NavBar = () => {
+    const { user, logout } = useAuth();
     const { themeColors } = useTheme();
 
     const getLogoForTheme = () => {
@@ -93,4 +95,4 @@ const NavBar = () => {
     );
 };
 
-export default NavBar ;
+export default NavBar;

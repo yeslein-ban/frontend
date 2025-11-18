@@ -1,26 +1,34 @@
+// ...existing code...
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE = process.env.NODE_ENV === 'production'
+  ? '/api'
+  : 'http://localhost:5000/api';
 
-const api = axios.create({
-    baseURL: API_BASE_URL,
-    headers: {
-        'Content-Type': 'application/json',
-    },
-});
+const api = axios.create({ baseURL: API_BASE });
+console.log('Conectando a API en:', API_BASE);
 
-// Interceptor para agg token de forma automática
 api.interceptors.request.use(
     (config) => {
+        config.headers = config.headers || {};
         const token = localStorage.getItem('magicStaxx-token');
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }
         return config;
     },
-    (error) => {
-        return Promise.reject(error);
-    }
+    (error) => Promise.reject(error)
 );
 
+export async function testConnection() {
+  const res = await api.get('/test');
+  return res.data;
+}
+
+export async function getGames() {
+  const res = await api.get('/games');
+  return res.data;
+}
+
 export default api;
+// ...existing code...
