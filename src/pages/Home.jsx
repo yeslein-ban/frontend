@@ -79,23 +79,26 @@ const Home = () => {
             padding: '2rem'
         }}
         >
-            <div className="hero-section" style={{ textAlign: 'center', marginBottom: '3rem' }}>
+            <div className="welcome" style={{
+             textAlign: 'center',
+             marginBottom: '2rem'
+             }}>
                 <h1 style={{
                     fontSize: '3rem',
-                    fontFamily: 'hybrid',
-                    marginBottom: '1rem',
+                    marginBottom: '0.5rem',
                     background: `linear-gradient(45deg, ${themeColors.accent}, ${themeColors.neon})`,
                     WebkitBackgroundClip:'text',
-                    WebkitTextFillColor: 'transparent'
+                    WebkitTextFillColor: 'transparent',
+                    fontFamily: availableThemes && availableThemes[theme] ? availableThemes[theme].typography.title : undefined
                 }}>
-                    
+                    ¡Bienvenido, {user?.username}!
                 </h1>
 
-                <p style={{ fontSize: '1.2rem', opacity: 0.8, fontFamily: 'Zekton' }}>
-                    Tu biblioteca personal de videojuegos nunca habia sido tan épica.
-                    Descubrirás junto con Staxx la magia que se encuentra tras los mejores mundos virtuales del futuro o del pasado. 
-                    Revela todo tu potencial como gamer.</p>
+                <p style={{ fontSize: '1.1rem', fontFamily: 'Zekton', color: themeColors.text}}>
+                    Tu centro de control gaming te espera</p>
             </div>
+
+            <WelcomeCharacter />
 
             <div className="quick-stats" style={{
                 display: 'grid',
