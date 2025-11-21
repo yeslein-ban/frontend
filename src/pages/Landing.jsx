@@ -200,8 +200,8 @@ const Landing = () => {
                     fontSize: '3rem',
                     marginBottom: '1rem',
                     margin: 0,
+                    color: tc.text,
                     WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
                     fontFamily: "hybrid"
                 }}>
                     Lleva tu experiencia Gaming al siguiente nivel
