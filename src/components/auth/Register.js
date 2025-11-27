@@ -533,3 +533,5 @@ Register =({ onSwitchToLogin }) => {
                 </div>
     )
 }
+
+export default Register;
