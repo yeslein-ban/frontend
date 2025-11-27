@@ -140,12 +140,36 @@ const Login =({ onSwitchToRegister }) => {
                             borderRadius: '8px',
                             color: themeColors.text,
                             fontSize: '1rem',
-                            transition: 'all 0.3s ease'
+                            transition: 'all 0.3s ease',
+                            opacity: loading ? 0.7 : 1
                 }}
                 >
                 {loading ? ' Iniciando sesión...' : 'Ingresar'}
                 </button>
                 </form>
+
+                <p style={{
+                    textAlign: 'center',
+                    marginTop: '1.5rem',
+                    color: themeColors.text
+                }}>
+                    ¿No tienes una cuenta?{' '}
+                    <button
+                    onClick={onSwitchToRegister}
+                    disabled={loading}
+                    style={{
+                        background: 'none',
+                        border: 'none',
+                        color: themeColors.accent,
+                        textDecoration: 'underline',
+                        cursor: 'pointer',
+                        fontSize: '1rem'
+                    }}>
+                        Regístrate aquí
+                    </button>
+                </p>
             </div>
-    )
-}
+    );
+};
+
+export default Login;

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
+import AuthModal from '../components/auth/AuthModal';
 
 import logoCyberpunk from '../assets/img/logos/logo_cbpk.png';
 import logoPinkGamer from '../assets/img/logos/logo_pinkg.png';
@@ -18,6 +19,7 @@ import f125 from '../assets/img/img_land/f125.jpg';
 
 const Landing = () => {
     const { login } = useAuth();
+    const [showAuthModal, setShowAuthModal] = useState(false);
     const [showLogin, setShowLogin] = useState(false);
     const [loginData, setLoginData] = useState({ email: '', password: '' });
     const [registerData, setRegisterData] = useState({
@@ -221,7 +223,9 @@ const Landing = () => {
                 </p>
 
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 12 }}>
-                    <button style={{
+                    <button
+                    onClick={() => setShowAuthModal(true)}
+                    style={{
                         background: tc.primary,
                         color: tc.surface,
                         border: 'none',
@@ -451,6 +455,12 @@ const Landing = () => {
 </main>
 
 <style>
+    {showAuthModal && (
+        <AuthModal
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+        />
+    )}
     {`
     @keyframes float {
     0% { transform: translateY(0px); }
